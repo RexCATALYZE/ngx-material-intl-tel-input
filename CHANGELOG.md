@@ -1,3 +1,19 @@
+## 17.3.2 (2026-03-25)
+
+
+### 🚀 Features
+
+- :sparkles: add new input options to auto select and filter countries ([075d4ca](https://github.com/aislingvasey/ngx-material-intl-tel-input/commit/075d4ca))
+- :sparkles: add 'enableSearch' option to enable or disable country search ([f1eb773](https://github.com/aislingvasey/ngx-material-intl-tel-input/commit/f1eb773))
+
+### 🩹 Fixes
+
+- :bug: remove telephone form to avoid hydration issues ([923297d](https://github.com/aislingvasey/ngx-material-intl-tel-input/commit/923297d))
+
+### ❤️  Thank You
+
+- Juanjo Torres
+
 # Changelog
 
 All notable changes to this project will be documented in this file.
