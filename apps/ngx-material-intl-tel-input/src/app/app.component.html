@@ -7,7 +7,6 @@
     [autoIpLookup]="true"
     [autoSelectCountry]="true"
     [fieldControl]="mobileNumber"
-    [initialValue]="initialMobileNumber"
     [numberValidation]="true"
     [preferredCountries]="['za', 'gb', 'us']"
     [required]="true"
@@ -24,6 +23,7 @@
     class="w-full"
   >
   </ngx-material-intl-tel-input>
+  <button (click)="setRandomNumber()">Next Number</button>
 </div>
 
 <router-outlet></router-outlet>

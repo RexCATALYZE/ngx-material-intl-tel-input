@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import {
   FormControl,
+  FormControlStatus,
   FormGroup,
   ReactiveFormsModule,
   Validators
@@ -19,7 +20,7 @@ import {
   MatSelectModule
 } from '@angular/material/select';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { ReplaySubject, Subject, take, takeUntil } from 'rxjs';
+import { Observable, ReplaySubject, Subject, take, takeUntil } from 'rxjs';
 import { CountryCode } from '../data/country-code';
 import { Country } from '../types/country.model';
 import {
@@ -121,18 +122,21 @@ export class NgxMaterialIntlTelInputComponent
   isFocused = false;
   isLoading = true;
 
+  outputNumberFormat = PhoneNumberFormat.INTERNATIONAL;
+
   constructor(
     private countryCodeData: CountryCode,
     private geoIpService: GeoIpService,
     private countryDataService: CountryDataService
-  ) {}
+  ) {
+      this.fetchCountryData();
+  }
 
   /**
    * Initialize the component and perform necessary setup tasks.
    *
    */
   ngOnInit(): void {
-    this.fetchCountryData();
     if (this.required) {
       this.fieldControl.addValidators(Validators.required);
     }
@@ -157,6 +161,8 @@ export class NgxMaterialIntlTelInputComponent
     setTimeout(() => {
       this.setInitialTelValue();
     });
+    this.startFieldControlValueChangesListener();
+    this.startFieldControlStatusChangesListener();
   }
 
   /**
@@ -307,6 +313,60 @@ export class NgxMaterialIntlTelInputComponent
   }
 
   /**
+   * Listens to changes in the field control value and updates it accordingly.
+   * If the value is valid, it parses and formats it using the phoneNumberUtil.
+   * If the value is not valid, it sets the value as is.
+   * Finally, emits the currentValue signal with the updated field control value.
+   */
+  private startFieldControlValueChangesListener(): void {
+    const valueChanges = this.fieldControl
+      ?.valueChanges as Observable<string>;
+    valueChanges.pipe(takeUntil(this._onDestroy)).subscribe((data: string) => {
+      if (data) {
+        try {
+          const parsed = this.phoneNumberUtil.parse(
+            data,
+            this.telForm?.value?.prefixCtrl?.iso2
+          );
+          const formatted = this.phoneNumberUtil.format(
+            parsed,
+            this.outputNumberFormat
+          );
+          this.fieldControl?.setValue(formatted, { emitEvent: false });
+          // Hack check to see if the country has been set correctly
+          const country = this.findCountryByPhoneNumber(parsed);
+          if (country && this.prefixCtrl.value != country) {
+            this.prefixCtrl.setValue(country);
+          }
+        } catch {
+          this.fieldControl?.setValue(data, { emitEvent: false });
+        }
+      } else {
+        this.telForm.get('numberControl')?.setValue('', { emitEvent: false });
+        this.fieldControl?.setValue('', { emitEvent: false });
+      }
+    });
+  }
+
+  /**
+   * Listens to changes in the status of the field control and updates the 'disabled' model accordingly.
+   * If the status is 'DISABLED', sets the 'disabled' model to true; otherwise, sets it to false.
+   */
+  private startFieldControlStatusChangesListener(): void {
+    this.fieldControl
+      ?.statusChanges.pipe(takeUntil(this._onDestroy))
+      .subscribe((status: FormControlStatus) => {
+        if (status === 'DISABLED') {
+          // this.disabled.set(true);
+          this.disabled = true;
+        } else {
+          // this.disabled.set(false);
+          this.disabled = false;
+        }
+      });
+  }
+
+  /**
    * Sets the initial telephone value based on the initial value.
    */
   setInitialTelValue(): void {
@@ -329,7 +389,6 @@ export class NgxMaterialIntlTelInputComponent
         // const country = this.allCountries?.find(
         //   (c) => c.dialCode === `${countryCode}`
         // );
-        console.log('setInitialTelValue: ', parsedNumber);
         const country = this.findCountryByPhoneNumber(parsedNumber);
         if (country) {
           this.prefixCtrl.setValue(country);
@@ -357,7 +416,6 @@ export class NgxMaterialIntlTelInputComponent
     parsedNumber: PhoneNumber
   ): Country | undefined {
     const countryCode = parsedNumber.getCountryCode();
-    console.log('findCountryByPhoneNumber: countryCode: ', countryCode);
     return this.allCountries?.find((c) => {
       if (c.dialCode === countryCode?.toString()) {
         if (c.areaCodes) {
