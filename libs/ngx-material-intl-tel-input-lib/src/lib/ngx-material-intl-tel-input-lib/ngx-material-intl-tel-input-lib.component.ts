@@ -22,7 +22,7 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { ReplaySubject, Subject, take, takeUntil } from 'rxjs';
 import { CountryCode } from '../data/country-code';
 import { Country } from '../types/country.model';
-import { PhoneNumberFormat, PhoneNumberUtil } from 'google-libphonenumber';
+import { PhoneNumber, PhoneNumberFormat, PhoneNumberUtil } from 'google-libphonenumber';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import TelValidators from '../validators/tel.validators';
@@ -321,10 +321,12 @@ export class NgxMaterialIntlTelInputComponent
     } else {
       try {
         const parsedNumber = this.phoneNumberUtil.parse(this.initialValue);
-        const countryCode = parsedNumber.getCountryCode();
-        const country = this.allCountries?.find(
-          (c) => c.dialCode === `${countryCode}`
-        );
+        // const countryCode = parsedNumber.getCountryCode();
+        // const country = this.allCountries?.find(
+        //   (c) => c.dialCode === `${countryCode}`
+        // );
+        console.log('setInitialTelValue: ', parsedNumber);
+        const country = this.findCountryByPhoneNumber(parsedNumber);
         if (country) {
           this.prefixCtrl.setValue(country);
         }
@@ -341,6 +343,29 @@ export class NgxMaterialIntlTelInputComponent
         this.isLoading = false;
       }
     }
+  }
+
+  /**
+   * Finds the country from allCountries that matches the given
+   * parsed phone number based on dial code, area codes, and priority.
+   */
+  private findCountryByPhoneNumber(
+    parsedNumber: PhoneNumber
+  ): Country | undefined {
+    const countryCode = parsedNumber.getCountryCode();
+    console.log('findCountryByPhoneNumber: countryCode: ', countryCode);
+    return this.allCountries?.find((c) => {
+      if (c.dialCode === countryCode?.toString()) {
+        if (c.areaCodes) {
+          return c.areaCodes?.find((ac) =>
+            parsedNumber.getNationalNumber()?.toString().startsWith(ac)
+          );
+        } else if (c.priority === 0) {
+          return c;
+        }
+      }
+      return undefined;
+    });
   }
 
   /**
