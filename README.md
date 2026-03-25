@@ -109,6 +109,10 @@ Happy coding! 💻🚀
 
 Run `npx nx build ngx-material-intl-tel-input-lib` to build the library. The build artifacts are stored in the output directory (e.g. `dist/` or `build/`), ready to be deployed.
 
+*** After building, create a tar file for the project and include it in the Engage app's lib folder for installing as part of it's dependencies. ***
+$ npm pack
+$ mv ngx-material-intl-tel-input-source-17.3.0.tgz ../engage-web/lib/.
+
 This project follows conventional commits specification.
 
 ## Contributors
