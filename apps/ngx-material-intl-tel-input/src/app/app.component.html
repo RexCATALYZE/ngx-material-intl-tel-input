@@ -2,23 +2,27 @@
 
 <div>
   Testing saved values
-  <ngx-material-intl-tel-input #mobileNumberControl
-                      [autoIpLookup]="true"
-                      [autoSelectCountry]="true"
-                      [fieldControl]="mobileNumber"
-                      [initialValue]="initialMobileNumber"
-                      [numberValidation]="true"
-                      [preferredCountries]="['za', 'gb', 'us']"
-                      [required]="true"
-                      [textLabels]="{mainLabel: 'Telephone Number*',
+  <ngx-material-intl-tel-input
+    #mobileNumberControl
+    [autoIpLookup]="true"
+    [autoSelectCountry]="true"
+    [fieldControl]="mobileNumber"
+    [initialValue]="initialMobileNumber"
+    [numberValidation]="true"
+    [preferredCountries]="['za', 'gb', 'us']"
+    [required]="true"
+    [textLabels]="{
+      mainLabel: 'Telephone Number*',
       codePlaceholder: '',
       searchPlaceholderLabel: 'Search',
       noEntriesFoundLabel: 'No countries found',
       nationalNumberLabel: '',
       hintLabel: '',
       invalidNumberError: 'Number is not valid.',
-      requiredError: 'Required field.'}"
-                      class="w-full">
+      requiredError: 'Required field.'
+    }"
+    class="w-full"
+  >
   </ngx-material-intl-tel-input>
 </div>
 

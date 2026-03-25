@@ -24,7 +24,9 @@ export class AppComponent implements OnInit {
 
     setTimeout(() => {
       console.log('Setting mobile number...');
-      this.createParticipantForm?.get('mobileNumber')?.setValue('+1 201-555-1231');
+      this.createParticipantForm
+        ?.get('mobileNumber')
+        ?.setValue('+1 201-555-1231');
     }, 3000); //
   }
 }

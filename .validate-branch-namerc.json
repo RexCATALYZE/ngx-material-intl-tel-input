@@ -1,4 +1,4 @@
 {
-    "pattern": "^(master|develop|devel|main)$|^(release|hotfix|copilot)?/.+$|^(feature|bugfix|test)/?[a-z0-9]+(-[a-z0-9]+)*$",
-    "errorMsg": "Branch name is not valid"
+  "pattern": "^(master|develop|devel|main)$|^(release|hotfix|copilot|17_3_0)?/.+$|^(feature|bugfix|test)/?[a-z0-9]+(-[a-z0-9]+)*$",
+  "errorMsg": "Branch name is not valid"
 }
