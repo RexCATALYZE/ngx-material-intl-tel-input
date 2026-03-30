@@ -57,12 +57,12 @@ Bump up the version number in: ngx-material-intl-tel-input/libs/ngx-material-int
 
 After building, create a tar file for the project and include it in the Engage app's lib folder for installing as part of it's dependencies.
 
-`
+```
 $ cd dist/lib/ngx-material-intl-tel-input-lib
 $ npm pack
 $ mv ngx-material-intl-tel-input-source-17.3.<version>.tgz <engage-web_location>/lib/.
 $ cd <engage-web_location>
 $ npm install file:lib/ngx-material-intl-tel-input-17.3.<version>.tgz --legacy-peer-deps
-`
+```
 
 This will add/update the "ngx-material-intl-tel-input" entry in the Engage's package.json file.

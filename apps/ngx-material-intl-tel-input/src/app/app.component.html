@@ -1,49 +1,45 @@
-<!-- <ngx-material-intl-tel-input></ngx-material-intl-tel-input> -->
-  <ngx-material-intl-tel-input
-    [autoIpLookup]="false"
-    [autoSelectCountry]="true"
-    [autoSelectedCountry]="'za'"
-    [numberValidation]="true"
-    [preferredCountries]="['za', 'gb', 'us']"
-    [required]="true"
-    [textLabels]="{
-      mainLabel: 'Telephone Number*',
-      codePlaceholder: '',
-      searchPlaceholderLabel: 'Search',
-      noEntriesFoundLabel: 'No countries found',
-      nationalNumberLabel: '',
-      hintLabel: '',
-      invalidNumberError: 'Number is not valid.',
-      requiredError: 'Required field.'
-    }"
-    class="w-full"
-  >
-  </ngx-material-intl-tel-input>
 <div>
-  Testing saved values
-  <ngx-material-intl-tel-input
-    #mobileNumberControl
-    [autoIpLookup]="false"
-    [autoSelectCountry]="true"
-    [autoSelectedCountry]="'za'"
-    [fieldControl]="mobileNumber"
-    [numberValidation]="true"
-    [preferredCountries]="['za', 'gb', 'us']"
-    [required]="true"
-    [textLabels]="{
-      mainLabel: 'Telephone Number*',
-      codePlaceholder: '',
-      searchPlaceholderLabel: 'Search',
-      noEntriesFoundLabel: 'No countries found',
-      nationalNumberLabel: '',
-      hintLabel: '',
-      invalidNumberError: 'Number is not valid.',
-      requiredError: 'Required field.'
-    }"
-    class="w-full"
-  >
-  </ngx-material-intl-tel-input>
-  <button (click)="setRandomNumber()">Next Number</button>
-</div>
+New Number
+<ngx-material-intl-tel-input #mobileNumberControl
+                                                [autoIpLookup]="true"
+                                                [autoSelectCountry]="true"
+                                                [autoSelectedCountry]="'za'"
+                                                [fieldControl]="newMobileNumber"
+                                                [numberValidation]="true"
+                                                [preferredCountries]="['za', 'gb', 'us']"
+                                                [required]="true"
+                                                [textLabels]="{mainLabel: 'Telephone Number*',
+                                                    codePlaceholder: '',
+                                                    searchPlaceholderLabel: 'Search',
+                                                    noEntriesFoundLabel: 'No countries found',
+                                                    nationalNumberLabel: '',
+                                                    hintLabel: '',
+                                                    invalidNumberError: 'Number is not valid.',
+                                                    requiredError: 'Required field.'}"
+                                                class="w-full">
+                    </ngx-material-intl-tel-input>
+  </div>
+
+<div>
+Existing Number
+<ngx-material-intl-tel-input #mobileNumberControl
+                                                [autoIpLookup]="true"
+                                                [autoSelectCountry]="true"
+                                                [fieldControl]="mobileNumber"
+                                                [numberValidation]="true"
+                                                [preferredCountries]="['za', 'gb', 'us']"
+                                                [required]="true"
+                                                [textLabels]="{mainLabel: 'Telephone Number*',
+                                                    codePlaceholder: '',
+                                                    searchPlaceholderLabel: 'Search',
+                                                    noEntriesFoundLabel: 'No countries found',
+                                                    nationalNumberLabel: '',
+                                                    hintLabel: '',
+                                                    invalidNumberError: 'Number is not valid.',
+                                                    requiredError: 'Required field.'}"
+                                                class="w-full">
+</ngx-material-intl-tel-input>
+    <button (click)="setRandomNumber()">Next Number</button>
+  </div>
 
 <router-outlet></router-outlet>
