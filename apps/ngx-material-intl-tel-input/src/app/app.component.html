@@ -1,11 +1,31 @@
-<ngx-material-intl-tel-input></ngx-material-intl-tel-input>
-
+<!-- <ngx-material-intl-tel-input></ngx-material-intl-tel-input> -->
+  <ngx-material-intl-tel-input
+    [autoIpLookup]="false"
+    [autoSelectCountry]="true"
+    [autoSelectedCountry]="'za'"
+    [numberValidation]="true"
+    [preferredCountries]="['za', 'gb', 'us']"
+    [required]="true"
+    [textLabels]="{
+      mainLabel: 'Telephone Number*',
+      codePlaceholder: '',
+      searchPlaceholderLabel: 'Search',
+      noEntriesFoundLabel: 'No countries found',
+      nationalNumberLabel: '',
+      hintLabel: '',
+      invalidNumberError: 'Number is not valid.',
+      requiredError: 'Required field.'
+    }"
+    class="w-full"
+  >
+  </ngx-material-intl-tel-input>
 <div>
   Testing saved values
   <ngx-material-intl-tel-input
     #mobileNumberControl
-    [autoIpLookup]="true"
+    [autoIpLookup]="false"
     [autoSelectCountry]="true"
+    [autoSelectedCountry]="'za'"
     [fieldControl]="mobileNumber"
     [numberValidation]="true"
     [preferredCountries]="['za', 'gb', 'us']"

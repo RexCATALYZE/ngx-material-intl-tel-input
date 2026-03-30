@@ -25,13 +25,14 @@ export class AppComponent implements OnInit {
     });
 
     setTimeout(() => {
+      console.log('Setting mobileNumber...');
       this.createParticipantForm
         ?.get('mobileNumber')
-        ?.setValue('+27 11 123 4567');
+        ?.setValue('+44 7400 112345');
         console.log('Set mobileNumber: ', this.createParticipantForm?.get('mobileNumber')?.value);
         // this.initialMobileNumber = this.createParticipantForm?.get('mobileNumber')?.value;
         // console.log('Set initialMobileNumber: ', this.initialMobileNumber);
-    }, 3000); //
+    }, 0); //
   }
 
   setRandomNumber() {
