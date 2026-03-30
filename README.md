@@ -3,6 +3,8 @@
 This is a fork of this original library:
 [https://github.com/juanjotorres90/ngx-material-intl-tel-input](https://github.com/juanjotorres90/ngx-material-intl-tel-input)
 
+***Note:*** we were using version 17.3.0 and are using branch 17_3_x to do any patches. Each patch is then build using the next version number to indicate changes have been done (eg: 17.3.1, 17.3.2, etc).
+
 ## Installation
 
 `$ npm install ngx-material-intl-tel-input --save`
