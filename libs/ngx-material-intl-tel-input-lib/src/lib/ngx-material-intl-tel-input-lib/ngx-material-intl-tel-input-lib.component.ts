@@ -177,6 +177,20 @@ export class NgxMaterialIntlTelInputComponent
       this.excludedCountries
     );
     this.allCountries = processedCountries;
+    // Hack check to see if the country has been set correctly
+    // const data = this.fieldControl?.value;
+    // if (data) {
+    //   console.log('Setting country after countries have been loaded: '+data);
+    //   const parsed = this.phoneNumberUtil.parse(
+    //           data,
+    //           this.telForm?.value?.prefixCtrl?.iso2
+    //         );
+    //   console.log('fetchCountryData() 1');
+    //   const country = this.findCountryByPhoneNumber(parsed);
+    //   if (country && this.prefixCtrl.value != country) {
+    //     this.prefixCtrl.setValue(country);
+    //   }
+    // }
   }
 
   /**
@@ -332,12 +346,14 @@ export class NgxMaterialIntlTelInputComponent
             parsed,
             this.outputNumberFormat
           );
-          this.fieldControl?.setValue(formatted, { emitEvent: false });
           // Hack check to see if the country has been set correctly
           const country = this.findCountryByPhoneNumber(parsed);
           if (country && this.prefixCtrl.value != country) {
             this.prefixCtrl.setValue(country);
           }
+
+          this.fieldControl?.setValue(formatted, { emitEvent: false });
+
         } catch {
           this.fieldControl?.setValue(data, { emitEvent: false });
         }
@@ -385,10 +401,6 @@ export class NgxMaterialIntlTelInputComponent
     } else {
       try {
         const parsedNumber = this.phoneNumberUtil.parse(this.initialValue);
-        // const countryCode = parsedNumber.getCountryCode();
-        // const country = this.allCountries?.find(
-        //   (c) => c.dialCode === `${countryCode}`
-        // );
         const country = this.findCountryByPhoneNumber(parsedNumber);
         if (country) {
           this.prefixCtrl.setValue(country);
@@ -398,7 +410,8 @@ export class NgxMaterialIntlTelInputComponent
         if (nationalNumber) {
           this.telForm.get('numberControl')?.setValue(nationalNumber);
         }
-      } catch {
+      } catch (err) {
+        console.log('setInitialTelValue: '+err);
         this.telForm.get('numberControl')?.setValue(this.initialValue);
         this.fieldControl.setValue(this.initialValue);
         this.fieldControl?.markAsDirty();
@@ -416,7 +429,7 @@ export class NgxMaterialIntlTelInputComponent
     parsedNumber: PhoneNumber
   ): Country | undefined {
     const countryCode = parsedNumber.getCountryCode();
-    return this.allCountries?.find((c) => {
+    const found = this.allCountries?.find((c) => {
       if (c.dialCode === countryCode?.toString()) {
         if (c.areaCodes) {
           return c.areaCodes?.find((ac) =>
@@ -428,6 +441,8 @@ export class NgxMaterialIntlTelInputComponent
       }
       return undefined;
     });
+    // console.log('findCountryByPhoneNumber: found? ' + found?.dialCode + ' for countryCode: ' + parsedNumber.getCountryCode() + ' allCountries: ' + this.allCountries?.length);
+    return found;
   }
 
   /**
@@ -441,14 +456,15 @@ export class NgxMaterialIntlTelInputComponent
     if (autoSelectedCountry) {
       this.prefixCtrl.setValue(autoSelectedCountry);
     } else {
-      const defaultCountry = this.allCountries?.find(
-        (country) => country?.iso2 === CountryISO.Spain
-      );
-      if (defaultCountry) {
-        this.prefixCtrl.setValue(defaultCountry);
-      } else {
-        this.prefixCtrl.setValue(this.allCountries?.[0]);
-      }
+      // Don't auto select a country
+      // const defaultCountry = this.allCountries?.find(
+      //   (country) => country?.iso2 === CountryISO.Spain
+      // );
+      // if (defaultCountry) {
+      //   this.prefixCtrl.setValue(defaultCountry);
+      // } else {
+      //   this.prefixCtrl.setValue(this.allCountries?.[0]);
+      // }
     }
   }
 }
